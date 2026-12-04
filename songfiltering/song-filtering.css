@@ -4,17 +4,33 @@
     font-family: Rubik, Verdana, Geneva, Tahoma, sans-serif;
     box-sizing: border-box;
     margin: 0;
+    /* outline: 1px solid red; */
 }
 
+/* I asked ChatGPT how I could scroll through the songs with the header and footer staying on the page. It recommended using flex on the whole page. */
 body {
     margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    flex-shrink: 0;
+}
+
+main {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
 }
 
 #page-title {
     display: flex;
     justify-content: space-around;
     background-color: #ea9fe0;
-    padding: 8px;
+    padding: 8px 12px;
 }
 
 #logo {
@@ -28,7 +44,7 @@ h1, h2, h3 {
 }
 
 h1 {
-    margin: 2px 8px;
+    margin: 0 8px;
     text-align: right;
     align-self: center;
     font-size: 1.75em;
@@ -45,35 +61,48 @@ h3 {
 
 #site-use {
     display: flex;
-    background-color: #c6f4f0;
+    flex-direction: column;
+    background-color: #94CECA;
 }
 
 #site-description {
     flex: 2;
     min-width: 0;
-    margin: 10px;
+    padding: 10px;
+    font-size: 0.95em;
+    border-top: 6px solid #e8faf9;
+    /* background-color: #c6f4f0; */
 }
 
 #search-bar {
-    margin: 10px 6px;
-    margin-left: 0;
+    padding: 10px 10px;
     flex: 1;
     min-width: 0;
-    /* padding: 0 6px; */
+    display: flex;
+    justify-content: space-around;
+    /* background-color: #c6f4f0; */
+    border-top: 6px solid #e8faf9;
+    border-bottom: 6px solid #e8faf9;
 }
 
 #search-bar * {
-    margin: 4px 0;
+    align-self: center;
 }
 
 #song-search {
-    width: 100%;
-    min-width: 0;
+    margin: 0 6px;
+}
+
+#song-search, #search-button {
+    padding: 5px;
 }
 
 #song-results {
     padding: 8px;
+    /* padding-left: 68px; */
     background-color: #94CECA;
+    overflow-y: auto;
+    flex: 1;
 }
 
 #song-results p {
@@ -81,8 +110,16 @@ h3 {
 }
 
 #filter-tab {
+    width: 160px;
     padding: 8px;
     background-color: #ea9fe0;
+    /* overflow-y: auto; */
+}
+
+#close-filters {
+    align-self: flex-start;
+    justify-items: right;
+    margin: 4px;
 }
 
 details {
@@ -98,15 +135,17 @@ ul {
 footer {
     padding: 8px;
     background-color: #89257B;
-    color: #f0e9e9;
-    font-size: 0.8em;
+    color: #fae1f6;
+    font-size: 0.85em;
+    flex-shrink: 0;
+    border-top: 6px solid white;
 }
 
-/* #89257B */
-/* #94CECA */
-/* #14868C */
-/* #5D1451 */
-
+/* 89257B */
+/* 94CECA */
+/* 14868C */
+/* 5D1451 */
+/* c6f4f0 */
 
 
 /* body {

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Song Filtering</title>
     <link rel="stylesheet" href="song-filtering.css">
+    <script src="song-filtering.js" defer></script>
 </head>
 <body>
     <header>
@@ -27,14 +28,13 @@
             <form id="search-bar" role="search">
                 <label for="song-search">Search songs:</label>
                 <input type="search" id="song-search">
-                <button type="submit">Search</button>
+                <button id="search-button" type="submit">Search</button>
             </form>
         </section>
     </header>
     <main>
         <aside id="filter-tab" aria-labelledby="content-filters">
-            <h3 id="content-filters">Filters</h3>
-            <button id="close-filters" aria-label="Close filters">&#10005;</button>
+            <h3 id="content-filters">Filters</h3>          
             <form>
                 <details open>
                     <summary>Content</summary>
@@ -89,6 +89,7 @@
                 </details>
             </form>
         </aside>
+        <button id="close-filters" aria-label="Close filters"><</button>
         <section id="song-results" aria-labelledby="song-results">
             <h2 id="content-filters">Song Results</h2>
             <div id="songs">
