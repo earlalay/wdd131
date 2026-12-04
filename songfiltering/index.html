@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Song Filtering</title>
+    <link rel="stylesheet" href="song-filtering.css">
+</head>
+<body>
+    <header>
+        <section id="page-title">
+            <img id="logo" src="images/Song_Filter_Logo_400.png" alt="song filtering logo">
+            <h1>Song Filtering</h1>
+        </section>
+        <section id="site-use">
+            <p id="site-description">
+            Filter songs based on various types of content. 
+            Check the boxes next to content that you wish to be hidden. 
+            You can also search for songs in the search bar.
+            </p>
+            <!-- I asked ChatGPT about the best way to do a search bar.
+            I didn't know whether or not to use <form>, <search>, or neither.
+            The following code is taken from it's example solution.
+            I made a few small changes to better suit what I wanted.
+            I didn't know about using role="search" to help screen readers.
+            But having it there also helps the accessibility.-->
+            <form id="search-bar" role="search">
+                <label for="song-search">Search songs:</label>
+                <input type="search" id="song-search">
+                <button type="submit">Search</button>
+            </form>
+        </section>
+    </header>
+    <main>
+        <aside id="filter-tab" aria-labelledby="content-filters">
+            <h3 id="content-filters">Filters</h3>
+            <button id="close-filters" aria-label="Close filters">&#10005;</button>
+            <form>
+                <details open>
+                    <summary>Content</summary>
+                    <fieldset>
+                        <ul>
+                            <li>
+                                <label>
+                                    <input type="checkbox" name="content" value="profanity"> Profanity
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input type="checkbox" name="content" value="alcohol"> Alcohol
+                                </label>
+                            </li>
+                        </ul>
+                    </fieldset>
+                </details>
+                <details open>
+                    <summary>Artist</summary>
+                    <fieldset>
+                        <ul>
+                            <li>
+                                <label>
+                                    <input type="checkbox" name="artist" value="taylor-swift"> Taylor Swift
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input type="checkbox" name="artist" value="alex-warren"> Alex Warren
+                                </label>
+                            </li>
+                        </ul>
+                    </fieldset>
+                </details>
+                <details open>
+                    <summary>Genre</summary>
+                    <fieldset>
+                        <ul>
+                            <li>
+                                <label>
+                                    <input type="checkbox" name="genre" value="pop"> Pop
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input type="checkbox" name="genre" value="country"> Country
+                                </label>
+                            </li>
+                        </ul>
+                    </fieldset>
+                </details>
+            </form>
+        </aside>
+        <section id="song-results" aria-labelledby="song-results">
+            <h2 id="content-filters">Song Results</h2>
+            <div id="songs">
+                <article class="song">
+                    <img class="album-img" src="" alt="">
+                    <div class="song-info-1">
+                        <p>
+                            Song: 
+                        </p>
+                        <p>
+                            Artist: 
+                        </p>
+                    </div>
+                    <div class="song-info-2">
+                        <p>
+                            Album: 
+                        </p>
+                        <p>
+                            Genre: 
+                        </p>
+                    </div>
+                </article>
+                <article class="song">
+                    <img class="album-img" src="" alt="">
+                    <div class="song-info-1">
+                        <p>
+                            Song: 
+                        </p>
+                        <p>
+                            Artist: 
+                        </p>
+                    </div>
+                    <div class="song-info-2">
+                        <p>
+                            Album: 
+                        </p>
+                        <p>
+                            Genre: 
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p id="site-purpose">
+            Quickly find songs that match your values and that you are comfortable with. 
+            Instead of relying on a single rating system, you can toggle specific content filters on or off. 
+            Save time and help make informed choices without having to research everything yourself.
+        </p>
+    </footer>
+</body>
+</html>
+
+<!-- This site aims to help people quickly find songs that match their values and that they are comfortable with. 
+Instead of relying on a single rating system, you can toggle specific content filters on or off. 
+The goal is to save people time and help them make informed choices without having to research everything themselves. 
+Hopefully, this makes it easy for you to discover entertainment with confidence and help parents choose content that they feel is appropriate for their children. -->
