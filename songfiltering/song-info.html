@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- use js to populate this? -->
+    <title>Document</title>
+
+    <link rel="stylesheet" href="song-filtering.css">
+    <!-- ChatGPT told me about needing to put
+     type="module" for import and export to work. -->
+    <script type="module" src="song-info.js" defer></script>
+</head>
+<body>
+    <header id="page-title">
+        <img id="logo" src="images/Song_Filter_Logo_400.png" alt="song filtering logo">
+        <h1>Song Filtering</h1>
+    </header>
+    <main>
+        <img id="album-img">
+        <div id="song-info">
+            <h2 id="song-title">Temp</h2>
+            <p id="artist">Temp</p>
+            <p id="album">Temp</p>
+            <p id="genre">Temp</p>
+            <p id="release-year">Temp</p>
+            <p id="song-duration">Temp</p>
+            <p id="song-bpm">Temp</p>
+        </div>
+    </main>
+    <footer>
+        <p id="site-purpose">
+            Quickly find songs that match your values and that you are comfortable with. 
+            Instead of relying on a single rating system, you can toggle specific content filters on or off. 
+            Save time and help make informed choices without having to research everything yourself.
+        </p>
+    </footer>
+</body>
+</html>

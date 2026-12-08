@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Song Filtering</title>
     <link rel="stylesheet" href="song-filtering.css">
-    <script src="song-filtering.js" defer></script>
+    <!-- ChatGPT told me about needing to put
+     type="module" for import and export to work. -->
+    <script type="module" src="song-filtering.js" defer></script>
 </head>
 <body>
     <header>
@@ -34,62 +36,100 @@
     </header>
     <main>
         <aside id="filter-tab" aria-labelledby="content-filters">
-            <h3 id="content-filters">Filters</h3>          
-            <form>
-                <details open>
-                    <summary>Content</summary>
-                    <fieldset>
-                        <ul>
-                            <li>
-                                <label>
-                                    <input type="checkbox" name="content" value="profanity"> Profanity
-                                </label>
-                            </li>
-                            <li>
-                                <label>
-                                    <input type="checkbox" name="content" value="alcohol"> Alcohol
-                                </label>
-                            </li>
-                        </ul>
-                    </fieldset>
-                </details>
-                <details open>
-                    <summary>Artist</summary>
-                    <fieldset>
-                        <ul>
-                            <li>
-                                <label>
-                                    <input type="checkbox" name="artist" value="taylor-swift"> Taylor Swift
-                                </label>
-                            </li>
-                            <li>
-                                <label>
-                                    <input type="checkbox" name="artist" value="alex-warren"> Alex Warren
-                                </label>
-                            </li>
-                        </ul>
-                    </fieldset>
-                </details>
-                <details open>
-                    <summary>Genre</summary>
-                    <fieldset>
-                        <ul>
-                            <li>
-                                <label>
-                                    <input type="checkbox" name="genre" value="pop"> Pop
-                                </label>
-                            </li>
-                            <li>
-                                <label>
-                                    <input type="checkbox" name="genre" value="country"> Country
-                                </label>
-                            </li>
-                        </ul>
-                    </fieldset>
-                </details>
-            </form>
+            <div id="filter-content">
+                <h3 id="content-filters">Filters</h3>          
+                <form>
+                    <details open>
+                        <summary>Content</summary>
+                        <fieldset>
+                            <ul>
+                                <li>
+                                    <label>
+                                        <input type="checkbox" name="content" value="alcohol"> Alcohol Use
+                                    </label>
+                                </li>
+                                <li>
+                                    <label>
+                                        <input type="checkbox" name="content" value="drugs_substances"> Drugs and Substances
+                                    </label>
+                                </li>
+                                <li>
+                                    <label>
+                                        <input type="checkbox" name="content" value="profanity"> Profanity
+                                    </label>
+                                </li>
+                                <li>
+                                    <label>
+                                        <input type="checkbox" name="content" value="sexual_content"> Sexual Content
+                                    </label>
+                                </li>
+                                <li>
+                                    <label>
+                                        <input type="checkbox" name="content" value="suggestive_content"> Suggestive Content
+                                    </label>
+                                </li>
+                                <li>
+                                    <label>
+                                        <input type="checkbox" name="content" value="violence"> Violence
+                                    </label>
+                                </li>
+                                <li>
+                                    <label>
+                                        <input type="checkbox" name="content" value="excessive_anger"> Excessive Anger
+                                    </label>
+                                </li>
+                                <li>
+                                    <label>
+                                        <input type="checkbox" name="content" value="racism"> Racism
+                                    </label>
+                                </li>
+                                <li>
+                                    <label>
+                                        <input type="checkbox" name="content" value="sexism"> Sexism
+                                    </label>
+                                </li>
+                                <li>
+                                    <label>
+                                        <input type="checkbox" name="content" value="self_harm"> Self Harm
+                                    </label>
+                                </li>
+                                <li>
+                                    <label>
+                                        <input type="checkbox" name="content" value="political_content"> Political Content
+                                    </label>
+                                </li>
+                                <li>
+                                    <label>
+                                        <input type="checkbox" name="content" value="religious_focus"> Religious Focus
+                                    </label>
+                                </li>
+                                <li>
+                                    <label>
+                                        <input type="checkbox" name="content" value="glorified_eds"> Glorified EDs
+                                    </label>
+                                </li>
+                                <li>
+                                    <label>
+                                        <input type="checkbox" name="content" value="body_shaming"> Body Shaming
+                                    </label>
+                                </li>
+                                <li>
+                                    <label>
+                                        <input type="checkbox" name="content" value="immorality"> Immorality
+                                    </label>
+                                </li>
+                                <li>
+                                    <label>
+                                        <input type="checkbox" name="content" value="illegal_activities"> Illegal Activities
+                                    </label>
+                                </li>
+                            </ul>
+                        </fieldset>
+                    </details>
+                </form>
+            </div>
+            <button id="close-filters" aria-label="Close filters"><</button>
         </aside>
-        <button id="close-filters" aria-label="Close filters"><</button>
         <section id="song-results" aria-labelledby="song-results">
             <h2 id="content-filters">Song Results</h2>
             <div id="songs">
