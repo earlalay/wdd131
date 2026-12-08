@@ -2,17 +2,46 @@
 // use for import
 import {songs} from "./all-song-info.js";
 
-// I know how to link to a new html page. But I didn't know how to populate it with specific data.
-// ChatGPT taught me about the basics of URL query parameters. The following block of code was provided by it.
-const songList = document.querySelector("#song-results");
 
-songs.forEach(song => {
-    const li = document.createElement("li");
-    const link = document.createElement("a");
+// const title = document.querySelector("#song-title");
+// const artist = document.querySelector("#song-artist");
+// const album = document.querySelector("#song-album");
+// const genre = document.querySelector("#song-genre");
 
-    link.href = `song-info.html?id=${song.id}`;
-    link.textContent = song.title;
+function SongTemplate(song) {
+    return `<a href="song-info.html?id=${song.id}">
+                <article class="song">
+                    <img class="album-img" src="" alt="${song.album} album cover">
+                    <div class="song-info-1">
+                        <p>
+                            Song: ${song.title}
+                        </p>
+                        <p>
+                            Artist: ${song.artist}
+                        </p>
+                    </div>
+                    <div class="song-info-2">
+                        <p>
+                            Album: ${song.album}
+                        </p>
+                        <p>
+                            Genre: ${song.genre}
+                        </p>
+                    </div>
+                </article>
+            </a>
+        `;
+}
 
-    li.appendChild(link);
-    songList.appendChild(li);
+const songHTML = songs.map(SongTemplate);
+const songSection = document.querySelector("#songs");
+songSection.innerHTML = songHTML.join('');
+
+
+// I adapted this from a suggestion from ChatGPT
+const filterTab = document.querySelector("#filter-tab");
+const filterTabControl = document.querySelector("#filter-tab-control");
+
+filterTabControl.addEventListener("click", () => {
+    filterTab.classList.toggle("open");
 });
