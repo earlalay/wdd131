@@ -27,8 +27,6 @@ main {
 }
 
 #page-title {
-    display: flex;
-    justify-content: space-around;
     background-color: #ea9fe0;
     padding: 8px 12px;
 }
@@ -37,6 +35,14 @@ main {
     height: 4em;
     width: auto;
     align-self: center;
+}
+
+/* ChatGPT gave me this unprompted when I was asking about putting a link to get back to the home page. I added the flex stuff. */
+header a {
+    display: flex;
+    justify-content: space-around;
+    text-decoration: none;
+    color: inherit;
 }
 
 h1, h2, h3 {
@@ -112,6 +118,8 @@ h3 {
     overflow-y: auto;
     flex: 1;
     font-size: 0.9em;
+    /* not sure this is needed */
+    width: 100%;
 }
 
 #song-results p {
@@ -129,11 +137,14 @@ with it to figure out how to have each song link to its own page. */
 
 #filter-tab {
     width: 150px;
+    height: 100%;
     padding: 8px;
     background-color: #ea9fe0;
-    position: relative;
+    position: absolute;
     transform: translateX(-150px);
     transition: transform 0.3s ease;
+    /* This does 'bring to front' for the panel (over the song results) */
+    z-index: 10;
 }
 
 /* ChatGPT guided me through having the arrow flip direction.
