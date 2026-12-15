@@ -11,7 +11,7 @@ import {songs} from "./all-song-info.js";
 function SongTemplate(song) {
     return `<a href="song-info.html?id=${song.id}">
                 <article class="song">
-                    <img class="album-img" src="" alt="${song.album} album cover">
+                    <img class="album-img" src="${song.albumImg}" alt="${song.album} album cover">
                     <div class="song-info-1">
                         <p>
                             Song: ${song.title}

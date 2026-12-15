@@ -9,13 +9,14 @@ const song = songs.find(song => song.id === Number(songId));
 
 const songDetails = document.querySelector("main");
 songDetails.innerHTML = PopulateSongInfo(song);
+document.title = `${song.title} Information`;
 
 function PopulateSongInfo(song) {
     // ChatGPT gave me the next two lines of code unprompted when I had it generate the song info. I'm the one that decided to put it here.
     const minutes = Math.floor(song.duration / 60);
     const seconds = song.duration % 60;
 
-    return `<img id="album-img">
+    return `<img id="album-img" src="${song.albumImg}">
             <div id="song-info">
                 <h2 id="song-title">${song.title}</h2>
                 <p id="artist">Artist: ${song.artist}</p>
