@@ -12,15 +12,13 @@ function SongTemplate(song) {
     return `<a href="song-info.html?id=${song.id}">
                 <article class="song">
                     <img class="album-img" src="${song.albumImg}" alt="${song.album} album cover">
-                    <div class="song-info-1">
+                    <div class="song-info">
                         <p>
                             Song: ${song.title}
                         </p>
                         <p>
                             Artist: ${song.artist}
                         </p>
-                    </div>
-                    <div class="song-info-2">
                         <p>
                             Album: ${song.album}
                         </p>

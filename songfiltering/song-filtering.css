@@ -122,9 +122,34 @@ h3 {
     width: 100%;
 }
 
+#songs {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.song {
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+}
+
 #song-results p {
     margin: 0.5em 0;
 }
+
+.album-img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    align-self: center;
+}
+
+.song-info {
+    padding: 8px;
+}
+
 
 /* This was mostly provided by ChatGPT when I was working
 with it to figure out how to have each song link to its own page. */
