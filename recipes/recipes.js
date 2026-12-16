@@ -280,27 +280,55 @@ const recipes = [
 	}
 ]            
 
-
 function RecipeTemplate(recipe) {
-    return `<div class="recipe-card">
+	const tagButtonsHTML = recipe.tags.map(tag => {
+		return `<button>${tag}</button>`;
+	}).join("");
+
+    return `<div class="recipe-card hidden">
                 <img src="${recipe.image}" alt="${recipe.name}">
                 <div class="recipe-info">
-                    <button>dessert</button>
+                    ${tagButtonsHTML}
                     <h2>${recipe.name}</h2>
                     <span class="rating" role="img"
-                    aria-label="Rating: 4 out of 5 stars">
-                        <span aria-hidden="true" class="icon-star">⭐</span>
-                        <span aria-hidden="true" class="icon-star">⭐</span>
-                        <span aria-hidden="true" class="icon-star">⭐</span>
-                        <span aria-hidden="true" class="icon-star">⭐</span>
-                        <span aria-hidden="true" class="icon-star-empty">☆</span>
+                    aria-label="Rating: ${recipe.rating} out of 5 stars">
+                        <span aria-hidden="true" class="icon-star">${'⭐'.repeat(Math.floor(recipe.rating))}</span>
+                        <span aria-hidden="true" class="icon-star-empty">${'☆'.repeat(5 - Math.floor(recipe.rating))}</span>
                     </span> 
                     <p class="description hidden">${recipe.description}</p>
                 </div>
             </div>
-        `
+        `;
 }
 
+// The sorting code was provided by ChatGPT when I asked how to go
+// about doing it.
+recipes.sort((a, b) => a.name.localeCompare(b.name));
 const recipeHTML = recipes.map(RecipeTemplate);
 const recipeSection = document.querySelector("#recipe-section");
 recipeSection.innerHTML = recipeHTML.join('');
+const recipeElements = document.querySelectorAll(".recipe-card");
+
+const firstRecipe = Math.floor(Math.random() * recipes.length);
+recipeElements[firstRecipe].classList.remove("hidden");
+
+const searchForm = document.querySelector("form");
+const searchInput = document.querySelector("input");
+
+searchForm.addEventListener("submit", (event) => {
+	event.preventDefault();
+	const searchString = searchInput.value.toLowerCase();
+
+	recipes.forEach((recipe, i) => {
+		console.log('test');
+		const shouldHide = (
+			searchString !== "" &&
+			!recipe.name.toLowerCase().includes(searchString) &&
+			!recipe.description.toLowerCase().includes(searchString) &&
+			// ChatGPT provided this when I asked how to do it.
+			!recipe.tags.some(tag => tag.toLowerCase().includes(searchString))
+		);
+
+		recipeElements[i].classList.toggle("hidden", shouldHide);
+	});
+})
