@@ -665,16 +665,12 @@ when users click on a song. */
         padding: 36px;
     }
 
-    #site-description {
+    #site-description, footer {
         text-align: center;
     }
 }
 
 @media screen and (min-width: 2000px) {
-    footer {
-        text-align: center;
-    }
-
     #search-bar {
         padding-left: 1500px;
     }

@@ -16,7 +16,7 @@ function PopulateSongInfo(song) {
     const minutes = Math.floor(song.duration / 60);
     const seconds = song.duration % 60;
 
-    return `<img id="album-img" src="${song.albumImg}">
+    return `<img id="album-img" src="${song.albumImg}" alt="${song.album} album cover">
             <h2 id="song-title">${song.title}</h2>
             <div id="song-info">
                 <p id="artist">Artist: ${song.artist}</p>
